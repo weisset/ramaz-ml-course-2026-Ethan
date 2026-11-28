@@ -50,8 +50,10 @@ def train_linear_model(
     epochs: int = 200,
 ) -> tuple[LinearRegression, list[float]]:
     """See spec.pdf."""
-    raise NotImplementedError("Implement train_linear_model()")
-
+    
+    from regression import LinearModel
+    model = LinearRegression(X_train.shape[1], lr)
+    return (model, model.fit(X_train, y_train, epochs))
 
 # ── Part 3b: Classification data + training ────────────────────────────────────
 
