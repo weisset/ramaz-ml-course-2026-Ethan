@@ -14,7 +14,7 @@ Check score: uv run python score.py
 """
 
 from __future__ import annotations
-import torch # pyright: ignore[reportMissingImports]
+import torch
 
 
 def sigmoid(z: torch.Tensor) -> torch.Tensor:
@@ -34,9 +34,10 @@ class LinearModel:
     def gradient(self, X: torch.Tensor, y_true: torch.Tensor, y_pred: torch.Tensor) \
         -> tuple[torch.Tensor, torch.Tensor]:
         
+        residual = y_pred - y_true
         return (
-            torch.tensor((X.T @ (y_pred - y_true)) / y_pred.numel()),
-            torch.tensor((torch.ones((y_pred.numel())).T @ (y_pred - y_true)) / y_pred.numel())
+            (X.T @ residual) / y_pred.numel(),
+            residual.mean(),
         )
 
     def fit(self, X: torch.Tensor, y: torch.Tensor, epochs: int = 200) -> list[float]:
@@ -45,7 +46,7 @@ class LinearModel:
 
         for i in range(epochs):
             y_pred = self.predict(X)
-            loss = self.loss(y_pred, y) # pyright: ignore[reportAttributeAccessIssue]
+            loss = self.loss(y_pred, y)
             loss_history.append(loss.item())
             grads = self.gradient(X, y, y_pred)
 
@@ -56,7 +57,7 @@ class LinearModel:
 
     def predict(self, X: torch.Tensor) -> torch.Tensor:
 
-        return self.forward(X) # pyright: ignore[reportAttributeAccessIssue]
+        return self.forward(X)
 
 
 class LinearRegression(LinearModel):
