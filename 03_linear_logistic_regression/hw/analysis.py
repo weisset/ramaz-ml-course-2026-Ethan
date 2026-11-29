@@ -31,7 +31,12 @@ def load_regression_data() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, to
     """See spec.pdf."""
 
     cali_housing = fetch_california_housing()
-    X_train, X_test, y_train, y_test = train_test_split(cali_housing.data, cali_housing.target, test_size = 0.2, random_state = 42)
+    X_train, X_test, y_train, y_test = train_test_split(
+        cali_housing.data,
+        cali_housing.target,
+        test_size = 0.2,
+        random_state = 42
+    )
     scaler = StandardScaler()
     X_train_scale = scaler.fit_transform(X_train)
     X_test_scale = scaler.transform(X_test)
@@ -51,7 +56,7 @@ def train_linear_model(
 ) -> tuple[LinearRegression, list[float]]:
     """See spec.pdf."""
     
-    from regression import LinearModel
+    from regression import LinearRegression
     model = LinearRegression(X_train.shape[1], lr)
     return (model, model.fit(X_train, y_train, epochs))
 
@@ -60,13 +65,32 @@ def train_linear_model(
 
 def load_classification_data() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
     """See spec.pdf."""
-    raise NotImplementedError("Implement load_classification_data()")
 
+    iris = load_iris()
+    mask = iris.target < 2
+    X = iris.data[mask, 0:2]
+    y = iris.target[mask]
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42
+    )
+
+    scaler = StandardScaler()
+    X_train_scale = scaler.fit_transform(X_train)
+    X_test_scale = scaler.transform(X_test)
+    return (
+        torch.tensor(X_train_scale, dtype = torch.float32),
+        torch.tensor(X_test_scale, dtype = torch.float32),
+        torch.tensor(y_train, dtype = torch.float32),
+        torch.tensor(y_test, dtype = torch.float32)
+    )
 
 def majority_class_baseline(y: torch.Tensor) -> float:
     """See spec.pdf section 6.4 (majority_class_baseline)."""
-    raise NotImplementedError("Implement majority_class_baseline()")
 
+    return (y == y.mode().values).sum().item() / y.numel()
 
 def train_logistic_model(
     X_train: torch.Tensor,
@@ -75,7 +99,10 @@ def train_logistic_model(
     epochs: int = 300,
 ) -> tuple[LogisticRegression, list[float]]:
     """See spec.pdf."""
-    raise NotImplementedError("Implement train_logistic_model()")
+
+    from regression import LogisticRegression
+    model = LogisticRegression(X_train.shape[1], lr)
+    return (model, model.fit(X_train, y_train, epochs))
 
 
 # ── Main: run experiments and produce plots ────────────────────────────────────
