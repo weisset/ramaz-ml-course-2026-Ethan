@@ -1,0 +1,17 @@
+{
+  ".python-version": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93",
+  "README.md": "1b9ad04c504fb5e08a96a302e8a80a2a1f5025900296ad48447c57b20648b1e6",
+  "analysis.py": "9cf25519bcf81343a28f4af7c9ff5f53544ca7457a48f119229c2d342166ffac",
+  "conftest.py": "caa1d5ca4e1524ff8e98b9dc57eb4545e8beb21f39cdc12a4cb27e5008b0ff5f",
+  "download_fashion_mnist.py": "1f59963a5752e17013935f4b1136e89745bef6a3b4bd690d30a3d18c23a1d729",
+  "fashion_data.py": "ac5305cb900f9f2fed80ebc08af83113aeafa73e2663f473067cd6a21789ddbe",
+  "network.py": "15c226bebe165a4c38f19d329a50d7ccf31a4458755542299a6d7d9cbed9ea55",
+  "pyproject.toml": "4eda47f40e0c5c3f0b1148b8bfb389491e4536e0be3c1348f6614bb78e6d1913",
+  "score.py": "ba6651c6967c247c27e0ea808336b8c26fd71fa62fae451fad89cacfac405733",
+  "scoring.py": "4ba4490cc1b2dc786c148834a3c9575a9def052eb7465fe1927f7449b1985130",
+  "spec.pdf": "03cf9630c73adda5dd58e69aac85e78fac597f54da56eac9026bfb1ed59a2c6a",
+  "test_network.py": "27bb6dcc28154f06e7a49e00def64bb1fab80d171993d75bfcd58b158d8103c3",
+  "training.py": "a93e8471c87b237e1f009cebee2b7ecebad936d003ff3e5be6701f8d8308ffa3",
+  "uv.lock": "090e758bc0e207eb22bc49af60b607489db588addabbcb285bd9c6341d5c2131",
+  "writeup.md": "098e61dfbafae60ec4ed1b95b6217b814adf16c4b7d9e1a74113bd4fb2120225"
+}

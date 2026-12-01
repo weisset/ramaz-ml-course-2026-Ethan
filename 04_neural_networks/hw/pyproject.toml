@@ -1,0 +1,45 @@
+[project]
+name = "hw04-neural-networks"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0",
+    "matplotlib>=3.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-json-report>=1.5",
+    "pytest-timeout>=2.3",
+    "ruff>=0.4",
+    "ty>=0.0.1a0",
+]
+
+# Resolve torch/torchvision from the CPU-only wheel index on Linux (the
+# Gradescope container). Avoids multi-GB CUDA downloads.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
+markers = [
+    "layers: individual layer tests (30 pts)",
+    "training: end-to-end training pipelines (30 pts)",
+    "experiments: analysis.py helpers (30 pts)",
+]
+addopts = "-v --tb=short --strict-markers"
+timeout = 60
