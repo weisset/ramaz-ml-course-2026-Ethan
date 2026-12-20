@@ -27,7 +27,20 @@ def train_one_epoch(
     device: torch.device | str,
 ) -> float:
     """See spec.pdf."""
-    raise NotImplementedError("Implement train_one_epoch()")
+    model.train()
+    total_loss = 0
+    total_samples = 0
+    for data, labels in loader:
+        data = data.to(device)
+        labels = labels.to(device)
+        optimizer.zero_grad()
+        logits = model(data)
+        loss = criterion(logits, labels)
+        loss.backward()
+        optimizer.step()
+        total_loss += loss.item() * data.size(0)
+        total_samples += data.size(0)
+    return total_loss / total_samples
 
 
 def validate(
@@ -37,8 +50,21 @@ def validate(
     device: torch.device | str,
 ) -> tuple[float, float]:
     """See spec.pdf."""
-    raise NotImplementedError("Implement validate()")
+    model.eval()
+    torch.no_grad()
+    total_loss = 0
+    total_samples = 0
+    total_correct_predictions = 0
+    for data, labels in loader:
+        data = data.to(device)
+        labels = labels.to(device)
+        logits = model(data)
+        loss = criterion(logits, labels)
+        total_correct_predictions += (logits.argmax(dim=1) == labels).sum().item()
+        total_loss += loss.item() * data.size(0)
+        total_samples += data.size(0)
 
+    return (total_loss / total_samples, total_correct_predictions / total_samples)
 
 def train(
     model: nn.Module,
