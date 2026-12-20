@@ -19,7 +19,34 @@ import torch.nn as nn
 
 class Dropout(nn.Module):
     """See spec.pdf."""
+    
+    def __init__(self, p: float) -> None:
+        
+        super().__init__()
+        
+        if not (0 <= p < 1):
+            raise ValueError
+        self.p = p
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self.p <= 0 or not self.training:
+            return x
+        mask = torch.rand_like(x) > self.p
+        y = x * mask
+        return y / (1 - self.p)
 
 
 class MLP(nn.Module):
     """See spec.pdf."""
+
+    def __init__(self,
+        input_dim: int,
+        hidden_dims: list[int],
+        output_dim: int,
+        dropout_p: float = 0.0,
+        use_batchnorm: bool = False
+    ) -> None:
+
+        super().__init__()
+
+        self.flatten = nn.Flatten()
