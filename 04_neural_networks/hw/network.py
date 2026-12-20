@@ -35,7 +35,7 @@ class Dropout(nn.Module):
         y = x * mask
         return y / (1 - self.p)
 
-
+# testing to see if it's my personal account that is committing stuff or if it's my school account (which it's supposed to be)
 class MLP(nn.Module):
     """See spec.pdf."""
 
