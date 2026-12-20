@@ -16,14 +16,15 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 
+from collections import OrderedDict
+
 
 class Dropout(nn.Module):
     """See spec.pdf."""
-    
+
     def __init__(self, p: float) -> None:
-        
         super().__init__()
-        
+
         if not (0 <= p < 1):
             raise ValueError
         self.p = p
@@ -39,14 +40,32 @@ class Dropout(nn.Module):
 class MLP(nn.Module):
     """See spec.pdf."""
 
-    def __init__(self,
+    def __init__(
+        self,
         input_dim: int,
         hidden_dims: list[int],
         output_dim: int,
         dropout_p: float = 0.0,
-        use_batchnorm: bool = False
+        use_batchnorm: bool = False,
     ) -> None:
-
         super().__init__()
 
-        self.flatten = nn.Flatten()
+        layers_dict: OrderedDict[str, nn.Module] = OrderedDict(
+            [("input layer: Flatten", nn.Flatten())]
+        )
+        prev_dim = input_dim
+        for index, h in enumerate(hidden_dims, start=1):
+            layers_dict[f"hidden layer {index}: Linear"] = nn.Linear(prev_dim, h)
+            if use_batchnorm:
+                layers_dict[f"hidden layer {index}: BatchNorm1d"] = nn.BatchNorm1d(h)
+            layers_dict[f"hidden layer {index}: ReLU"] = nn.ReLU()
+            if dropout_p > 0:
+                layers_dict[f"hidden layer {index}: Dropout"] = Dropout(dropout_p)
+            prev_dim = h
+
+        layers_dict["output layer: Linear"] = nn.Linear(prev_dim, output_dim)
+
+        self.layers = nn.Sequential(layers_dict)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.layers.forward(x)
