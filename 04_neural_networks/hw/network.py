@@ -13,10 +13,10 @@ Check score: uv run python score.py
 
 from __future__ import annotations
 
+from collections import OrderedDict
+
 import torch
 import torch.nn as nn
-
-from collections import OrderedDict
 
 
 class Dropout(nn.Module):
