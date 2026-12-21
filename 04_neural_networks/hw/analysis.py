@@ -49,15 +49,37 @@ def load_fashion_mnist(
     data_dir: str = "./data",
 ) -> tuple[DataLoader, DataLoader, DataLoader]:
     """See spec.pdf."""
-    raise NotImplementedError("Implement load_fashion_mnist()")
+    raw_images, raw_labels = load_raw_fashion_mnist(data_dir)
+    images = ((raw_images.unsqueeze(1) / 255) - 0.2860) / 0.3530
+    labels = raw_labels.long()
+    tensor_dataset = torch.utils.data.TensorDataset(images, labels)
+    N = len(tensor_dataset)
+    n_train = N * 8 // 10
+    n_val = N // 10
+    n_test = N - n_train - n_val
+    seed_gen = torch.Generator().manual_seed(42)
+    train_split, val_split, test_split = random_split(tensor_dataset, [n_train, n_val, n_test], generator=seed_gen)
+    train_loader = DataLoader(train_split, batch_size, shuffle=True, num_workers=0)
+    val_loader = DataLoader(val_split, batch_size, shuffle=False, num_workers=0)
+    test_loader = DataLoader(test_split, batch_size, shuffle=False, num_workers=0)
+    return (train_loader, val_loader, test_loader)
 
 
 def build_model(
     config: str,
 ) -> tuple[nn.Module, torch.optim.Optimizer, torch.optim.lr_scheduler.LRScheduler | None]:
     """See spec.pdf."""
-    raise NotImplementedError("Implement build_model()")
-
+    if config == "dropout_schedule":
+        model = MLP(INPUT_DIM, HIDDEN_DIMS, OUTPUT_DIM, 0.3, False)
+        optimizer = torch.optim.SGD(model.parameters(), lr=0.02, momentum=0.9)
+        scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=10, gamma=0.5)
+        return (model, optimizer, scheduler)
+    elif config == "baseline":
+        model = MLP(INPUT_DIM, HIDDEN_DIMS, OUTPUT_DIM, 0.0, False)
+        optimizer = torch.optim.SGD(model.parameters(), lr=0.02, momentum=0.9)
+        return (model, optimizer, None)
+    else:
+        raise(ValueError)
 
 # ════════════════════════════════════════════════════════════════════════════════
 # Below this line is teacher-provided: orchestration, plotting, table generation.
