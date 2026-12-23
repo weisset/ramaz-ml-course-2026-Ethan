@@ -52,7 +52,8 @@ class MLP(nn.Module):
 
         layers_dict: OrderedDict[str, nn.Module] = OrderedDict(
             [("input layer: Flatten", nn.Flatten())]
-        )
+        ) # yeah we've got cool names in our sequence.
+        # I may not write comments but I do name my layers
         prev_dim = input_dim
         for index, h in enumerate(hidden_dims, start=1):
             layers_dict[f"hidden layer {index}: Linear"] = nn.Linear(prev_dim, h)

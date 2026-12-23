@@ -1,0 +1,40 @@
+Metric definitions: every run trains all 40 epochs (early stopping is off).
+final_* columns use the last epoch. best_* columns use the epoch with the lowest
+validation loss, the checkpoint train() restores; test_acc uses that checkpoint too.
+best_ep is zero-based. Training loss uses train mode (including dropout);
+validation loss uses eval mode. gen_gap = final_val loss - final_train loss.
+In the summary table each metric is a row; read its mean, spread, min and max across.
+
+Per-run results (2 configs x 3 seeds):
+config             seed  best_ep  final_train  best_val  final_val  gen_gap  best_val_acc  final_val_acc  test_acc
+------------------------------------------------------------------------------------------------------------------
+baseline              0        9       0.0289    0.5256     0.7777   0.7488        0.8183         0.8250    0.8047
+baseline              1       12       0.0263    0.5313     0.7990   0.7727        0.8218         0.8268    0.8117
+baseline              2        8       0.0250    0.5037     0.8271   0.8020        0.8272         0.8180    0.8238
+dropout_schedule      0       18       0.1954    0.4947     0.5140   0.3186        0.8327         0.8292    0.8247
+dropout_schedule      1       24       0.1910    0.4890     0.5037   0.3127        0.8310         0.8335    0.8202
+dropout_schedule      2       18       0.2037    0.4899     0.5013   0.2976        0.8285         0.8303    0.8233
+
+Summary over 3 seeds (spread = max - min):
+config            metric                 mean    spread       min       max
+---------------------------------------------------------------------------
+baseline          test_acc             0.8134    0.0192    0.8047    0.8238
+baseline          best_val_acc         0.8224    0.0088    0.8183    0.8272
+baseline          final_val_acc        0.8233    0.0088    0.8180    0.8268
+baseline          best_val_loss        0.5202    0.0276    0.5037    0.5313
+baseline          final_val_loss       0.8013    0.0494    0.7777    0.8271
+baseline          final_train_loss     0.0268    0.0039    0.0250    0.0289
+baseline          gen_gap              0.7745    0.0533    0.7488    0.8020
+dropout_schedule  test_acc             0.8227    0.0045    0.8202    0.8247
+dropout_schedule  best_val_acc         0.8307    0.0042    0.8285    0.8327
+dropout_schedule  final_val_acc        0.8310    0.0043    0.8292    0.8335
+dropout_schedule  best_val_loss        0.4912    0.0057    0.4890    0.4947
+dropout_schedule  final_val_loss       0.5063    0.0127    0.5013    0.5140
+dropout_schedule  final_train_loss     0.1967    0.0127    0.1910    0.2037
+dropout_schedule  gen_gap              0.3096    0.0210    0.2976    0.3186
+
+Mean training loss over seeds, epochs 1-5 (convergence speed):
+config                  ep1      ep2      ep3      ep4      ep5
+---------------------------------------------------------------
+baseline              2.003    0.986    0.689    0.580    0.519
+dropout_schedule      2.052    1.136    0.824    0.689    0.607
